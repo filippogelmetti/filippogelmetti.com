@@ -31,10 +31,11 @@ ng generate --help
 To build the project run:
 
 ```bash
-ng build
+npm run build
 ```
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The build also generates `robots.txt` and `sitemap.xml` in `dist/angular-app/browser` from the prerendered routes. Set `SITE_URL` to override the default production origin when building for another domain.
 
 ## Running unit tests
 
