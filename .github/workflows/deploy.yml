@@ -31,7 +31,7 @@ jobs:
           cache: "npm"
           cache-dependency-path: service-frontend/src/angular-app/package-lock.json
       - run: npm ci
-      - run: npx ng build --configuration production --base-href /
+      - run: npm run build
       - run: touch dist/angular-app/browser/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
