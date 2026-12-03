@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { portfolioData } from '@data/_portfolio-data';
 import { Portfolio } from '@domain/models/portfolio';
 import { GalleryComponent } from '../../components/gallery/gallery.component';
+import { SeoService } from '@services/seo.service';
 
 @Component({
   selector: 'portfolio-item',
@@ -18,7 +19,11 @@ export class PortfolioItemComponent {
   public isGalleryOpen = signal(false);
   public galleryImage = signal('');
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private seo: SeoService,
+  ) {}
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {
@@ -29,6 +34,18 @@ export class PortfolioItemComponent {
         this.router.navigate(['/404']); // Redirect to 404 page
         return; // Important: Exit the subscription to prevent further execution
       }
+
+      const description =
+        this.portfolioItem.shortDescription?.trim() ||
+        this.portfolioItem.description?.[0]?.trim() ||
+        `Explore ${this.portfolioItem.name}, a project in Filippo Gelmetti's portfolio.`;
+
+      this.seo.updatePortfolioPage({
+        title: `${this.portfolioItem.name} | Portfolio | Filippo Gelmetti`,
+        description,
+        path: `/portfolio/${this.portfolioItem.slug}/`,
+        imagePath: `/portfolio-images/screenshots/${this.portfolioItem.subDirPathName}/hero-ai.jpg`,
+      });
     });
   }
 
