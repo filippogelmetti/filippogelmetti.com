@@ -1,5 +1,14 @@
-import { Component, ElementRef, input, signal, ChangeDetectionStrategy } from '@angular/core';
-import { PlatformService } from '../../../../src/app/services/platform.service';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  OnDestroy,
+  signal,
+} from '@angular/core';
+import { PlatformService } from '@services/platform.service';
 
 @Component({
   selector: 'portfolio-card',
@@ -7,19 +16,16 @@ import { PlatformService } from '../../../../src/app/services/platform.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./portfolio-card.component.scss'],
 })
-export class PortfolioCardComponent {
-  portfolioItem: any = input();
-  isVisible = signal<boolean>(false);
-  transitionDelay: string;
+export class PortfolioCardComponent implements AfterViewInit, OnDestroy {
+  private elementRef = inject(ElementRef<HTMLElement>);
+  private platform = inject(PlatformService);
   private observer: IntersectionObserver | undefined;
 
-  constructor(
-    private elementRef: ElementRef,
-    private platform: PlatformService
-  ) {
-    // Generate a random transition delay value between 0.2s and 1s
-    this.transitionDelay = `${0.2 + Math.random() * 0.8}s`;
-  }
+  portfolioItem: any = input();
+  isVisible = signal<boolean>(false);
+
+  // Generate a random transition delay value between 0.2s and 1s
+  transitionDelay = `${0.2 + Math.random() * 0.8}s`;
 
   ngAfterViewInit(): void {
     if (this.platform.isBrowser()) {

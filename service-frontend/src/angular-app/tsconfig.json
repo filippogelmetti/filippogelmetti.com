@@ -19,6 +19,7 @@
     "target": "ES2022",
     "module": "ES2022",
     "paths": {
+      "@services/*": ["./src/app/services/*"],
       "@layouts/*": ["./src/app/layouts/*"],
       "@components/*": ["./src/app/components/*"],
       "@pages/*": ["./src/app/pages/*"],

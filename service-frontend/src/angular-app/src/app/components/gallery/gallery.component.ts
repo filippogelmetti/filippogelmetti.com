@@ -1,5 +1,4 @@
 import { Component, computed, input, signal, ChangeDetectionStrategy } from '@angular/core';
-import { PlatformService } from '../../services/platform.service';
 
 @Component({
   selector: 'gallery',
@@ -24,7 +23,6 @@ export class GalleryComponent {
     );
   });
 
-  constructor(private platform: PlatformService) {}
 
   openGallery(index: number): void {
     this.currentImageIndex.set(index);
