@@ -8,17 +8,17 @@
       </div>
       <div
         class="client-tile"
-        :style="{ '--delay': `${(index % 5) * 0.2}s` }"
+        [style.--delay]="`${(clientIndex % 5) * 0.2}s`"
       >
         {{ client.name }}
         <a
-          :href="client.websiteUrl || '#'"
+          [href]="client.websiteUrl || '#'"
           target="_blank"
           rel="noopener noreferrer"
         >
           <img
-            :src="`/portfolio-images/clients-logos/${client.logo}`"
-            :alt="client.name"
+            [src]="`/portfolio-images/clients-logos/${client.logo}`"
+            [alt]="client.name"
             class="client-logo"
           />
           <p class="client-name">{{ client.name }}</p>

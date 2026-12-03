@@ -1,9 +1,10 @@
-import { Component, ElementRef, input, signal } from '@angular/core';
-import { PlatformService } from 'src/app/services/platform.service';
+import { Component, ElementRef, input, signal, ChangeDetectionStrategy } from '@angular/core';
+import { PlatformService } from '../../../../src/app/services/platform.service';
 
 @Component({
   selector: 'portfolio-card',
   templateUrl: './portfolio-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./portfolio-card.component.scss'],
 })
 export class PortfolioCardComponent {

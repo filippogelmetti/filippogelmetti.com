@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { portfolioData } from '@data/_portfolio-data';
 import { Portfolio } from '@domain/models/portfolio';
@@ -8,6 +8,7 @@ import { GalleryComponent } from '../../components/gallery/gallery.component';
   selector: 'portfolio-item',
   templateUrl: './portfolio-item.component.html',
   styleUrl: './portfolio-item.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [GalleryComponent],
 })
 export class PortfolioItemComponent {

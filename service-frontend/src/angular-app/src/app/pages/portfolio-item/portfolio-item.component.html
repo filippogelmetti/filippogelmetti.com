@@ -24,8 +24,8 @@
                 [title]="tech.name"
               >
                 <img
-                  [src]="'/portfolio-images/tech-logos/' + tech?.icon"
-                  [alt]="tech?.name"
+                  [src]="'/portfolio-images/tech-logos/' + $safeNavigationMigration(tech?.icon)"
+                  [alt]="$safeNavigationMigration(tech?.name)"
                   width="50"
                 />
               </div>
@@ -63,7 +63,7 @@
 
         <gallery
           [portfolioNrOfScreenshots]="getScreenshotNumbers()"
-          [portfolioSubdirPath]="portfolioItem?.subDirPathName"
+          [portfolioSubdirPath]="$safeNavigationMigration(portfolioItem?.subDirPathName)"
         />
       </div>
       <div class="col-right">
@@ -72,7 +72,7 @@
           <div class="value-highlight client-logo-container">
             <img
               [src]="
-                '/portfolio-images/clients-logos/' + portfolioItem?.client?.logo
+                '/portfolio-images/clients-logos/' + $safeNavigationMigration(portfolioItem?.client?.logo)
               "
               alt=""
             />
@@ -83,7 +83,7 @@
           <div class="label">Live Url</div>
           <div class="value-highlight">
             <a
-              [href]="portfolioItem?.url"
+              [href]="$safeNavigationMigration(portfolioItem?.url)"
               target="_blank"
             >
               {{ portfolioItem?.url }}
@@ -95,7 +95,7 @@
           <div class="label">Web Archive Url</div>
           <div class="value-highlight">
             <a
-              [href]="portfolioItem?.urlWebArchive"
+              [href]="$safeNavigationMigration(portfolioItem?.urlWebArchive)"
               target="_blank"
             >
               Open old offline url
@@ -163,11 +163,11 @@
           <div class="label">Award</div>
           <div class="award-wrapper">
             <a
-              [href]="portfolioItem?.award?.websiteUrl"
+              [href]="$safeNavigationMigration(portfolioItem?.award?.websiteUrl)"
               target="_blank"
             >
               <img
-                [src]="'/certificates/awards/' + portfolioItem?.award?.image"
+                [src]="'/certificates/awards/' + $safeNavigationMigration(portfolioItem?.award?.image)"
                 alt=""
               />
             </a>

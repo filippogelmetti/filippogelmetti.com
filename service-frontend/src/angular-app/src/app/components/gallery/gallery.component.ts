@@ -1,10 +1,11 @@
-import { Component, computed, input, signal } from '@angular/core';
-import { PlatformService } from 'src/app/services/platform.service';
+import { Component, computed, input, signal, ChangeDetectionStrategy } from '@angular/core';
+import { PlatformService } from '../../services/platform.service';
 
 @Component({
   selector: 'gallery',
   imports: [],
   templateUrl: './gallery.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './gallery.component.scss',
 })
 export class GalleryComponent {

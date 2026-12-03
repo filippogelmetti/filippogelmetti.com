@@ -4,14 +4,16 @@ import {
   HostListener,
   Inject,
   PLATFORM_ID,
+  ChangeDetectionStrategy
 } from '@angular/core';
-import { isPlatformBrowser, CommonModule } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'navigation',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './navigation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navigation.component.scss',
 })
 export class NavigationComponent {

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import emailjs from '@emailjs/browser';
 import {
   ReactiveFormsModule,
@@ -12,6 +12,7 @@ import {
   standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './contact-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./contact-page.component.scss'],
 })
 export class ContactPageComponent {
